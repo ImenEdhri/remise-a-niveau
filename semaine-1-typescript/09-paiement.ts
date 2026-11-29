@@ -14,7 +14,6 @@ export function describePayment(payment: PaymentMethod): string {
     case "loyalty":
       return `Fidélité : ${payment.points} points`;
     default:
-      const impossible: never = payment;
-      return impossible;
+      throw new Error("Moyen de paiement non disponible")
   }
 }
