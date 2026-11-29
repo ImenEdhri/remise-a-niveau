@@ -1,5 +1,5 @@
-export type Category = "Boissons" | "Viennoiseries" | "Salé";
-
+export const CATEGORIES = ["Boissons", "Viennoiseries", "Salé"] as const;
+export type Category = (typeof CATEGORIES)[number];
 export interface Product {
   readonly id: number;
   name: string;
@@ -8,6 +8,6 @@ export interface Product {
   stock?: number;
 }
 
-function isAvailable(product: Product): boolean {
+export function isAvailable(product: Product): boolean {
   return product.stock === undefined || product.stock > 0;
 }
