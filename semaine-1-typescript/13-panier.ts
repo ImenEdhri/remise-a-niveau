@@ -1,7 +1,7 @@
 import { formatPrice } from "./01-prix.js";
 import { Product } from "./02-produit.js";
 
-type CartLine = { product: Product; qty: number };
+export type CartLine = { product: Product; qty: number };
 
 export class ShoppingCart {
   #lines: CartLine[] = [];

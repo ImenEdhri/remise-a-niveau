@@ -1,4 +1,4 @@
-type Discount = (price: number) => number;
+export type Discount = (price: number) => number;
 
 export function percentOff(percent: number): Discount {
   return (price: number) => {
