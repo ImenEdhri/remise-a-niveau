@@ -1,7 +1,7 @@
 export class Stack<T> {
   #items: T[] = [];
   push(item: T): void {
-     this.#items.push(item);
+    this.#items.push(item);
   }
   pop(): T | undefined {
     return this.#items.pop();
@@ -9,10 +9,10 @@ export class Stack<T> {
   peek(): T | undefined {
     return this.#items[this.#items.length - 1];
   }
- getSize(): any {
+  get size(): number {
     return this.#items.length;
   }
-  getIsEmpty(): boolean {
+  get isEmpty(): boolean {
     return this.#items.length === 0;
   }
 }
