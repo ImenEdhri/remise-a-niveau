@@ -1,5 +1,5 @@
 import { formatPrice } from "./01-prix.js";
-import { Category, Product } from "./02-produit.js";
+import { CATEGORIES, Category, Product } from "./02-produit.js";
 import { groupBy } from "./05-generiques.js";
 import { countByCategory } from "./08-record-keyof.js";
 import { describePayment, PaymentMethod } from "./09-paiement.js";
@@ -17,12 +17,13 @@ function displayCatalog() {
   const groupedProducts = groupBy(products, "category");
   const countByCategoryResult: Record<Category, number> =
     countByCategory(products);
-  for (const category in groupedProducts) {
+  for (const category of CATEGORIES) {
+    const localProducts=groupedProducts[category]
     console.log(
-      `\n--- ${category} --- ${countByCategoryResult[category as Category]} product by category`,
+      `\n--- ${category} --- ${countByCategoryResult[category]} product by category`,
     );
-    groupedProducts[category].forEach((product, index) => {
-      console.log(`${index + 1}. ${product.name} - ${product.price} DT`);
+    localProducts.forEach((product, index) => {
+      console.log(`${index + 1}. ${product.name} - ${formatPrice(product.price)}`);
     });
   }
 }
@@ -97,3 +98,4 @@ export async function Kiosk() {
     );
   }
 }
+Kiosk()
