@@ -1,4 +1,4 @@
-type PaymentMethod =
+export type PaymentMethod =
   | { kind: "card"; last4: string }
   | { kind: "cash"; amountGiven: number }
   | { kind: "loyalty"; points: number };
