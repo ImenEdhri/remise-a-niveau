@@ -8,7 +8,6 @@ export async function retry<T>(
   }
   for (let i = 1; i <= attempts; i++) {
     try {
-      console.log(`Tentative ${i}...`);
       return await fn();
     } catch (error) {
       console.log(`Échec de la tentative ${i}`);
