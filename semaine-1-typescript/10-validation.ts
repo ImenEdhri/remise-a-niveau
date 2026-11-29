@@ -4,18 +4,43 @@ export function isProduct(value: unknown): value is Product {
   if (typeof value !== "object" || value === null) {
     return false;
   }
-  const obj = value as Record<string, unknown>;
+  // 2. Vérifier l'existence et le type de id
+  if (!("id" in value) || typeof value.id !== "number") {
+    return false;
+  }
 
-  return (
-    typeof obj.id === "number" &&
-    typeof obj.name === "string" &&
-    (obj.category === "Boissons" ||
-      obj.category === "Viennoiseries" ||
-      obj.category === "Salé") &&
-    typeof obj.price === "number" &&
-    obj.price >= 0 &&
-    (obj.stock === undefined || typeof obj.stock === "number")
-  );
+  // 3. Vérifier name
+  if (!("name" in value) || typeof value.name !== "string") {
+    return false;
+  }
+
+  // 4. Vérifier category
+  if (
+    !("category" in value) ||
+    typeof value.category !== "string" ||
+    !["Boissons", "Viennoiseries", "Salé"].includes(value.category)
+  ) {
+    return false;
+  }
+
+  // 5. Vérifier price
+  if (
+    !("price" in value) ||
+    typeof value.price !== "number" ||
+    value.price < 0
+  ) {
+    return false;
+  }
+
+  // 6. Vérifier stock (facultatif)
+  if (
+    "stock" in value &&
+    typeof value.stock !== "number"
+  ) {
+    return false;
+  }
+
+  return true
 }
 
 export function parseProducts(json: string): Product[] {
