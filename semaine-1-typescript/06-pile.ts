@@ -12,7 +12,7 @@ export class Stack<T> {
   get size(): number {
     return this.#items.length;
   }
-  get isEmpty(): boolean {
+  isEmpty(): boolean {
     return this.#items.length === 0;
   }
 }

@@ -4,7 +4,7 @@ export async function fetchJson<T>(url: string): Promise<T> {
   if (!response.ok) {
     throw new Error(`HTTP ${response.status}`);
   }
-  return (await response.json()) as T;
+  return (await response.json());
 }
 
 export async function safeFetchJson<T>(url: string): Promise<Result<T>> {

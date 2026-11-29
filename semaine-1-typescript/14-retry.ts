@@ -10,7 +10,6 @@ export async function retry<T>(
     try {
       return await fn();
     } catch (error) {
-      console.log(`Échec de la tentative ${i}`);
       if (attempts === i) {
         throw error;
       }
